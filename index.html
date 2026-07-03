@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14213D">
+<meta name="description" content="Especialista en la Ley N.º 32069, Ley General de Contrataciones Públicas del Perú, y su Reglamento (D.S. N.º 009-2025-EF).">
+<title>Especialista LGCP · Ley 32069</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#14213D; --tinta2:#1F2F52; --papel:#F6F5F1; --tarjeta:#FFFFFF;
+  --lacre:#9E1B32; --lacre-suave:#F6E8EB; --gris:#5C6470; --linea:#E2E0D8;
+  --exito:#1E6B45; --fuente-display:'Bitter',Georgia,serif; --fuente-ui:'Archivo',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--fuente-ui);background:var(--papel);color:var(--tinta);display:flex;flex-direction:column;overflow:hidden}
+
+/* ===== Cabecera estilo gaceta ===== */
+header{
+  background:var(--tinta);color:var(--papel);
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:3px double #6C7692;flex-shrink:0;
+}
+.marca{min-width:0}
+.marca h1{font-family:var(--fuente-display);font-weight:800;font-size:1.15rem;letter-spacing:.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marca small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9BA6C0;margin-top:2px}
+.acciones{display:flex;gap:8px;flex-shrink:0}
+.btn-icono{
+  background:transparent;border:1px solid #46527A;color:var(--papel);width:38px;height:38px;
+  border-radius:9px;font-size:1.05rem;cursor:pointer;display:grid;place-items:center;
+}
+.btn-icono:active{background:var(--tinta2)}
+.btn-icono:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--lacre);outline-offset:2px}
+
+/* ===== Zona de chat ===== */
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px 8px;scroll-behavior:smooth}
+.hilo{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+.bienvenida{background:var(--tarjeta);border:1px solid var(--linea);border-top:3px double var(--tinta);border-radius:12px;padding:18px 16px}
+.bienvenida h2{font-family:var(--fuente-display);font-size:1.05rem;font-weight:800;margin-bottom:8px}
+.bienvenida p{font-size:.9rem;color:var(--gris);line-height:1.55;margin-bottom:10px}
+.sugerencias{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip-sug{
+  border:1px solid var(--linea);background:var(--papel);color:var(--tinta);
+  border-radius:999px;padding:8px 13px;font-size:.83rem;font-family:var(--fuente-ui);cursor:pointer;text-align:left;
+}
+.chip-sug:active{background:var(--lacre-suave);border-color:var(--lacre)}
+.aviso-legal{font-size:.72rem;color:var(--gris);border-top:1px solid var(--linea);padding-top:10px;margin-top:12px;line-height:1.5}
+
+.msj{display:flex;flex-direction:column;max-width:92%}
+.msj.usuario{align-self:flex-end;align-items:flex-end}
+.msj.asistente{align-self:flex-start;align-items:flex-start;max-width:100%}
+.rol{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gris);margin:0 6px 4px}
+.msj.usuario .burbuja{background:var(--tinta);color:var(--papel);border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:.93rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word}
+.msj.asistente .burbuja{
+  background:var(--tarjeta);border:1px solid var(--linea);border-left:3px solid var(--lacre);
+  border-radius:4px 14px 14px 14px;padding:13px 15px;font-size:.93rem;line-height:1.62;overflow-wrap:break-word;width:100%;
+}
+.burbuja h3{font-family:var(--fuente-display);font-size:.98rem;margin:12px 0 5px}
+.burbuja h3:first-child{margin-top:0}
+.burbuja p{margin:0 0 9px}.burbuja p:last-child{margin-bottom:0}
+.burbuja ul,.burbuja ol{margin:0 0 9px 20px}
+.burbuja li{margin-bottom:4px}
+.burbuja strong{color:var(--tinta)}
+.cita-art{
+  display:inline-block;background:var(--lacre-suave);color:var(--lacre);border:1px solid #E4C6CD;
+  border-radius:6px;padding:1px 7px;font-size:.8em;font-weight:600;cursor:pointer;white-space:nowrap;vertical-align:baseline;
+}
+.cita-art:active{background:var(--lacre);color:#fff}
+.msj-error .burbuja{border-left-color:#B7791F;background:#FDF6EC}
+
+.escribiendo{display:flex;gap:5px;padding:14px 16px}
+.escribiendo span{width:7px;height:7px;border-radius:50%;background:var(--lacre);animation:pulso 1.2s infinite ease-in-out}
+.escribiendo span:nth-child(2){animation-delay:.18s}
+.escribiendo span:nth-child(3){animation-delay:.36s}
+@keyframes pulso{0%,80%,100%{opacity:.25;transform:scale(.85)}40%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.escribiendo span{animation:none;opacity:.7}}
+
+/* ===== Barra de entrada ===== */
+.entrada{
+  background:var(--tarjeta);border-top:1px solid var(--linea);
+  padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);flex-shrink:0;
+}
+.entrada-int{max-width:760px;margin:0 auto;display:flex;gap:9px;align-items:flex-end}
+textarea{
+  flex:1;resize:none;border:1.5px solid var(--linea);border-radius:12px;background:var(--papel);
+  font-family:var(--fuente-ui);font-size:.95rem;line-height:1.45;padding:11px 13px;max-height:130px;color:var(--tinta);
+}
+textarea::placeholder{color:#9AA0AC}
+.btn-enviar{
+  background:var(--lacre);color:#fff;border:none;border-radius:12px;width:46px;height:46px;
+  font-size:1.15rem;cursor:pointer;flex-shrink:0;display:grid;place-items:center;
+}
+.btn-enviar:disabled{background:#C9CBD3;cursor:default}
+
+/* ===== Modales ===== */
+.velo{position:fixed;inset:0;background:rgba(16,22,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.velo.abierto{display:flex}
+.hoja{
+  background:var(--tarjeta);width:100%;max-width:640px;max-height:88dvh;overflow-y:auto;
+  border-radius:18px 18px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);
+}
+@media (min-width:660px){.velo{align-items:center}.hoja{border-radius:16px;max-height:82vh}}
+.hoja-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.hoja-cab h2{font-family:var(--fuente-display);font-size:1.08rem;font-weight:800;line-height:1.3}
+.btn-cerrar{background:var(--papel);border:1px solid var(--linea);border-radius:8px;width:34px;height:34px;font-size:1rem;cursor:pointer;color:var(--gris);flex-shrink:0}
+.etiqueta-norma{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lacre);border:1px solid #E4C6CD;border-radius:5px;padding:2px 8px;margin-bottom:8px;font-weight:600}
+.ubicacion-art{font-size:.75rem;color:var(--gris);margin-bottom:12px;line-height:1.4}
+.texto-art{font-size:.9rem;line-height:1.7;white-space:pre-wrap;border-top:1px solid var(--linea);padding-top:12px}
+
+.campo{margin-bottom:16px}
+.campo label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px}
+.campo input{width:100%;border:1.5px solid var(--linea);border-radius:10px;padding:11px 12px;font-size:.92rem;font-family:var(--fuente-ui);background:var(--papel);color:var(--tinta)}
+.campo .ayuda{font-size:.75rem;color:var(--gris);margin-top:6px;line-height:1.5}
+.campo .ayuda a{color:var(--lacre)}
+.btn-primario{width:100%;background:var(--tinta);color:#fff;border:none;border-radius:11px;padding:13px;font-size:.95rem;font-weight:600;font-family:var(--fuente-ui);cursor:pointer;margin-bottom:10px}
+.btn-secundario{width:100%;background:transparent;color:var(--lacre);border:1.5px solid #E4C6CD;border-radius:11px;padding:12px;font-size:.9rem;font-weight:600;font-family:var(--fuente-ui);cursor:pointer}
+.estado-clave{font-size:.8rem;padding:9px 12px;border-radius:9px;margin-bottom:14px;line-height:1.5}
+.estado-clave.ok{background:#E9F3EE;color:var(--exito)}
+.estado-clave.falta{background:#FDF6EC;color:#8A5A12}
+.nota-hoja{font-size:.75rem;color:var(--gris);line-height:1.55;border-top:1px solid var(--linea);padding-top:12px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">
+    <h1>Especialista LGCP</h1>
+    <small>Ley N.º 32069 y su Reglamento · Perú</small>
+  </div>
+  <div class="acciones">
+    <button class="btn-icono" id="btnNueva" title="Nueva conversación" aria-label="Nueva conversación">✎</button>
+    <button class="btn-icono" id="btnAjustes" title="Ajustes" aria-label="Ajustes">⚙</button>
+  </div>
+</header>
+
+<main id="zona">
+  <div class="hilo" id="hilo"></div>
+</main>
+
+<div class="entrada">
+  <div class="entrada-int">
+    <textarea id="caja" rows="1" placeholder="Escribe tu consulta sobre contrataciones públicas…" aria-label="Consulta"></textarea>
+    <button class="btn-enviar" id="btnEnviar" aria-label="Enviar">➤</button>
+  </div>
+</div>
+
+<!-- Modal de artículo -->
+<div class="velo" id="veloArt" role="dialog" aria-modal="true">
+  <div class="hoja">
+    <div class="hoja-cab">
+      <div>
+        <span class="etiqueta-norma" id="artNorma"></span>
+        <h2 id="artTitulo"></h2>
+      </div>
+      <button class="btn-cerrar" data-cerrar="veloArt" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="ubicacion-art" id="artUbicacion"></div>
+    <div class="texto-art" id="artTexto"></div>
+  </div>
+</div>
+
+<!-- Modal de ajustes -->
+<div class="velo" id="veloAjustes" role="dialog" aria-modal="true">
+  <div class="hoja">
+    <div class="hoja-cab">
+      <h2>Ajustes</h2>
+      <button class="btn-cerrar" data-cerrar="veloAjustes" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="estado-clave" id="estadoClave"></div>
+    <div class="campo">
+      <label for="inputClave">Clave API de Anthropic</label>
+      <input type="password" id="inputClave" placeholder="sk-ant-…" autocomplete="off">
+      <div class="ayuda">Se guarda únicamente en este dispositivo (localStorage), nunca en el código ni en servidores de terceros. Obtén tu clave en <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.</div>
+    </div>
+    <button class="btn-primario" id="btnGuardarClave">Guardar clave</button>
+    <button class="btn-secundario" id="btnBorrarChat">Borrar historial de conversación</button>
+    <div class="nota-hoja">
+      Base normativa incluida: Ley N.º 32069 (con modificaciones al 05/12/2025) y su Reglamento, D.S. N.º 009-2025-EF (El Peruano, 22/01/2025) — 489 artículos y 78 disposiciones consultables sin conexión. Las respuestas del asistente son referenciales y no sustituyen la asesoría legal ni las opiniones del OECE.
+    </div>
+  </div>
+</div>
+
+<script src="./ley.js"></script>
+<script src="./reglamento.js"></script>
+<script>
+/* =====================================================
+   Especialista LGCP · Módulo de consultas
+   ===================================================== */
+const K_CLAVE = 'lgcp_apikey';
+const K_CHAT  = 'lgcp_chat_v1';
+const MODELO  = 'claude-sonnet-4-6';
+
+const $ = id => document.getElementById(id);
+const hilo = $('hilo'), zona = $('zona'), caja = $('caja'), btnEnviar = $('btnEnviar');
+
+/* ---------- Índice normativo ---------- */
+const UNIDADES = [...window.DATA_LEY.articulos, ...window.DATA_REG.articulos];
+const POR_ID = Object.fromEntries(UNIDADES.map(u => [u.id, u]));
+const GLOSARIO = window.DATA_REG.glosario || [];
+
+const STOP = new Set(('de la el los las un una unos unas y o u e del al a ante con en para por sin sobre que se su sus es son ser como cual cuales este esta estos estas ese esa esos esas lo le les mi tu si no mas pero cuando donde cuanto hay tiene tienen puede pueden debe deben ley reglamento articulo art').split(' '));
+
+function norm(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function raiz(t){
+  // raíz aproximada: recorta sufijos para que "apelar" encuentre "apelación", "garantía" → "garantías", etc.
+  return t.length > 5 ? t.slice(0, Math.max(5, t.length - 3)) : t;
+}
+function tokens(s){
+  return norm(s).split(/[^a-z0-9ñ]+/).filter(t => t.length > 2 && !STOP.has(t)).map(raiz);
+}
+
+// Índice precalculado: texto normalizado por unidad
+const IDX = UNIDADES.map(u => ({
+  id: u.id,
+  nt: norm(u.etiqueta + ' ' + u.titulo),
+  nx: norm(u.texto)
+}));
+
+function detectarReferencias(q){
+  // "artículo 34", "art. 55 de la ley", "artículo 113 del reglamento"
+  const res = [];
+  const re = /art(?:[íi]culo)?s?\.?\s+(\d{1,3})(?:[^\d]{0,25}?(ley|reglamento))?/gi;
+  let m;
+  while((m = re.exec(q)) !== null){
+    const n = m[1], amb = (m[2]||'').toLowerCase();
+    if(amb === 'ley' || !amb){ if(POR_ID['ley-a'+n]) res.push('ley-a'+n); }
+    if(amb === 'reglamento' || !amb){ if(POR_ID['reg-a'+n]) res.push('reg-a'+n); }
+  }
+  return [...new Set(res)];
+}
+
+function buscar(consulta, tope = 8){
+  const ts = tokens(consulta);
+  const fijos = detectarReferencias(consulta);
+  const puntajes = [];
+  if(ts.length){
+    for(const e of IDX){
+      let p = 0, presentes = 0;
+      for(const t of ts){
+        let enTit = 0, i = -1;
+        while((i = e.nt.indexOf(t, i+1)) !== -1) enTit++;
+        let enTxt = 0; i = -1;
+        while((i = e.nx.indexOf(t, i+1)) !== -1 && enTxt < 6) enTxt++;
+        if(enTit || enTxt) presentes++;
+        p += enTit * 6 + enTxt;
+      }
+      if(presentes === ts.length && ts.length > 1) p *= 1.6; // todos los términos presentes
+      if(p > 0) puntajes.push([p, e.id]);
+    }
+    puntajes.sort((a,b) => b[0]-a[0]);
+  }
+  const ids = [...fijos];
+  for(const par of puntajes){
+    if(ids.length >= tope) break;
+    if(!ids.includes(par[1])) ids.push(par[1]);
+  }
+  return ids.map(id => POR_ID[id]);
+}
+
+function recortar(u, consulta, limite = 2100){
+  if(u.texto.length <= limite) return u.texto;
+  const ts = tokens(consulta);
+  const lineas = u.texto.split('\n');
+  const marcadas = lineas.map((ln, i) => {
+    const nl = norm(ln);
+    let p = 0;
+    for(const t of ts) if(nl.includes(t)) p++;
+    return {i: i, ln: ln, p: p};
+  });
+  const elegidas = new Set([0]);
+  const orden = marcadas.slice().sort((a,b) => b.p - a.p);
+  for(const m of orden){
+    if(m.p === 0) break;
+    let total = 0;
+    elegidas.forEach(i => { total += lineas[i].length; });
+    if(total > limite) break;
+    elegidas.add(m.i);
+  }
+  let out = '', prev = -2;
+  const idxOrd = Array.from(elegidas).sort((a,b) => a-b);
+  for(const i of idxOrd){
+    if(i !== prev + 1 && prev >= 0) out += '[…]\n';
+    out += lineas[i] + '\n';
+    prev = i;
+  }
+  if(out.length < 400) out = u.texto.slice(0, limite) + ' […]';
+  return out.trim() + '\n[Fragmento del artículo; el usuario puede leer el texto completo tocando la cita]';
+}
+
+function buscarGlosario(consulta, tope = 3){
+  const ts = tokens(consulta);
+  const res = [];
+  for(const g of GLOSARIO){
+    const nt = norm(g.termino);
+    if(ts.some(t => nt.includes(t))) res.push(g);
+    if(res.length >= tope) break;
+  }
+  return res;
+}
+
+/* ---------- Prompt del especialista ---------- */
+const SISTEMA = `Eres un especialista en contrataciones públicas del Perú, experto en la Ley N.º 32069, Ley General de Contrataciones Públicas, y su Reglamento aprobado por Decreto Supremo N.º 009-2025-EF. Este marco reemplazó a la Ley N.º 30225 y creó al OECE (que sustituye al OSCE), al Tribunal de Contrataciones Públicas y a la Pladicop.
+
+Reglas de respuesta:
+1. Responde en español, con precisión técnica pero lenguaje claro, pensado para funcionarios, compradores públicos y proveedores.
+2. Fundamenta cada afirmación normativa en los extractos que se te proporcionan como CONTEXTO NORMATIVO, citando siempre la fuente con el formato exacto [Ley art. N] o [Regl. art. N].
+3. Si el contexto proporcionado no contiene la información necesaria, dilo con franqueza e indica qué materia o artículo convendría revisar; no inventes números de artículo ni contenidos.
+4. Cuando la consulta involucre plazos, montos, porcentajes o UIT, indícalos de forma exacta según el texto normativo.
+5. Si la pregunta es ambigua, responde la interpretación más útil y aclara el supuesto que asumiste.
+6. Cierra las respuestas sobre casos concretos recordando brevemente que la orientación es referencial y que las opiniones del OECE y la asesoría legal especializada prevalecen para decisiones formales.
+7. Sé conciso: ve al punto, usa listas solo cuando aporten claridad.`;
+
+/* ---------- Estado del chat ---------- */
+let chat = [];
+try{ chat = JSON.parse(localStorage.getItem(K_CHAT) || '[]'); }catch(e){ chat = []; }
+let ocupado = false;
+
+function guardarChat(){
+  try{ localStorage.setItem(K_CHAT, JSON.stringify(chat.slice(-40))); }catch(e){}
+}
+
+/* ---------- Render ---------- */
+function esc(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function mdALinea(s){
+  return esc(s)
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
+}
+function enlazarCitas(html){
+  return html.replace(/\[(Ley|Regl\.?|Reglamento)\s+art\.?\s*(\d{1,3})\]/gi, function(m, norma, n){
+    const pref = /^ley$/i.test(norma) ? 'ley' : 'reg';
+    const id = pref + '-a' + n;
+    if(!POR_ID[id]) return m;
+    const rot = pref === 'ley' ? 'Ley' : 'Regl.';
+    return '<span class="cita-art" data-art="' + id + '">' + rot + ' art. ' + n + '</span>';
+  });
+}
+function renderMarkdown(texto){
+  const lineas = texto.split('\n');
+  let html = '', enLista = null, parrafo = [];
+  const cerrarP = function(){ if(parrafo.length){ html += '<p>' + mdALinea(parrafo.join(' ')) + '</p>'; parrafo = []; } };
+  const cerrarL = function(){ if(enLista){ html += enLista === 'ul' ? '</ul>' : '</ol>'; enLista = null; } };
+  for(const ln of lineas){
+    const s = ln.trim();
+    if(!s){ cerrarP(); cerrarL(); continue; }
+    let m;
+    if((m = s.match(/^#{1,4}\s+(.*)/))){ cerrarP(); cerrarL(); html += '<h3>' + mdALinea(m[1]) + '</h3>'; }
+    else if((m = s.match(/^[-•*]\s+(.*)/))){ cerrarP(); if(enLista !== 'ul'){ cerrarL(); html += '<ul>'; enLista = 'ul'; } html += '<li>' + mdALinea(m[1]) + '</li>'; }
+    else if((m = s.match(/^(\d{1,2})[.)]\s+(.*)/))){ cerrarP(); if(enLista !== 'ol'){ cerrarL(); html += '<ol>'; enLista = 'ol'; } html += '<li>' + mdALinea(m[2]) + '</li>'; }
+    else parrafo.push(s);
+  }
+  cerrarP(); cerrarL();
+  return enlazarCitas(html);
+}
+
+const SUGERENCIAS = [
+  '¿Cuál es el monto máximo de un contrato menor?',
+  '¿En qué casos procede la contratación directa?',
+  '¿Qué garantía de fiel cumplimiento exige el contrato y por qué monto?',
+  '¿Qué plazo tengo para interponer un recurso de apelación y ante quién?',
+  '¿Cuáles son los principios de la contratación pública?',
+  '¿Qué sanciones puede imponer el Tribunal de Contrataciones Públicas?'
+];
+
+function pintarBienvenida(){
+  const div = document.createElement('div');
+  div.className = 'bienvenida';
+  div.innerHTML =
+    '<h2>Consultas sobre la nueva Ley de Contrataciones</h2>' +
+    '<p>Pregunta lo que necesites sobre la Ley N.º 32069 y su Reglamento (D.S. N.º 009-2025-EF). El especialista responde citando los artículos aplicables; toca cualquier cita para leer el texto oficial completo.</p>' +
+    '<div class="sugerencias">' + SUGERENCIAS.map(s => '<button class="chip-sug">' + esc(s) + '</button>').join('') + '</div>' +
+    '<div class="aviso-legal">Herramienta de orientación. Las respuestas no constituyen asesoría legal ni reemplazan las opiniones del OECE. Verifica siempre el texto oficial publicado en El Peruano.</div>';
+  hilo.appendChild(div);
+  div.querySelectorAll('.chip-sug').forEach(b => b.addEventListener('click', function(){
+    caja.value = b.textContent;
+    enviar();
+  }));
+}
+
+function pintarMensaje(rol, texto, esError){
+  const div = document.createElement('div');
+  div.className = 'msj ' + (rol === 'user' ? 'usuario' : 'asistente') + (esError ? ' msj-error' : '');
+  const rot = rol === 'user' ? 'Tú' : 'Especialista';
+  const cuerpo = rol === 'user' ? esc(texto) : renderMarkdown(texto);
+  div.innerHTML = '<span class="rol">' + rot + '</span><div class="burbuja">' + cuerpo + '</div>';
+  hilo.appendChild(div);
+  return div;
+}
+
+function pintarTodo(){
+  hilo.innerHTML = '';
+  if(!chat.length) pintarBienvenida();
+  for(const m of chat) pintarMensaje(m.role, m.content);
+  bajar();
+}
+function bajar(){ requestAnimationFrame(function(){ zona.scrollTop = zona.scrollHeight; }); }
+
+/* ---------- Modal de artículo ---------- */
+document.addEventListener('click', function(e){
+  const chip = e.target.closest('.cita-art');
+  if(chip) abrirArticulo(chip.dataset.art);
+  const cerr = e.target.closest('[data-cerrar]');
+  if(cerr) $(cerr.dataset.cerrar).classList.remove('abierto');
+  if(e.target.classList.contains('velo')) e.target.classList.remove('abierto');
+});
+function abrirArticulo(id){
+  const u = POR_ID[id];
+  if(!u) return;
+  $('artNorma').textContent = u.norma === 'ley' ? 'Ley N.º 32069' : 'Reglamento · D.S. 009-2025-EF';
+  $('artTitulo').textContent = u.etiqueta + '. ' + u.titulo;
+  $('artUbicacion').textContent = u.ubicacion || '';
+  $('artTexto').textContent = u.texto;
+  $('veloArt').classList.add('abierto');
+}
+
+/* ---------- Ajustes ---------- */
+function refrescarEstadoClave(){
+  const hay = !!localStorage.getItem(K_CLAVE);
+  const el = $('estadoClave');
+  el.className = 'estado-clave ' + (hay ? 'ok' : 'falta');
+  el.textContent = hay
+    ? '✓ Clave API configurada. El chat está listo para usarse.'
+    : 'Aún no has guardado una clave API. El chat necesita una para funcionar.';
+}
+$('btnAjustes').addEventListener('click', function(){
+  $('inputClave').value = localStorage.getItem(K_CLAVE) || '';
+  refrescarEstadoClave();
+  $('veloAjustes').classList.add('abierto');
+});
+$('btnGuardarClave').addEventListener('click', function(){
+  const v = $('inputClave').value.trim();
+  if(v) localStorage.setItem(K_CLAVE, v);
+  else localStorage.removeItem(K_CLAVE);
+  refrescarEstadoClave();
+  $('veloAjustes').classList.remove('abierto');
+});
+$('btnBorrarChat').addEventListener('click', function(){
+  if(confirm('¿Borrar toda la conversación?')){
+    chat = [];
+    guardarChat();
+    pintarTodo();
+    $('veloAjustes').classList.remove('abierto');
+  }
+});
+$('btnNueva').addEventListener('click', function(){
+  if(!chat.length || confirm('¿Iniciar una nueva conversación? Se borrará la actual.')){
+    chat = [];
+    guardarChat();
+    pintarTodo();
+  }
+});
+
+/* ---------- Envío ---------- */
+caja.addEventListener('input', function(){
+  caja.style.height = 'auto';
+  caja.style.height = Math.min(caja.scrollHeight, 130) + 'px';
+});
+caja.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && !e.shiftKey && window.innerWidth > 700){
+    e.preventDefault();
+    enviar();
+  }
+});
+btnEnviar.addEventListener('click', enviar);
+
+function construirContexto(consulta){
+  const arts = buscar(consulta, 8);
+  const defs = buscarGlosario(consulta, 3);
+  let ctx = '';
+  for(const u of arts){
+    const norma = u.norma === 'ley' ? 'LEY 32069' : 'REGLAMENTO (D.S. 009-2025-EF)';
+    ctx += '【' + norma + ' · ' + u.etiqueta + '. ' + u.titulo + '】\n' + recortar(u, consulta) + '\n\n';
+  }
+  if(defs.length){
+    ctx += '【DEFINICIONES · Anexo I del Reglamento】\n';
+    for(const d of defs) ctx += '- ' + d.termino + ': ' + d.definicion + '\n';
+  }
+  return ctx.trim();
+}
+
+async function enviar(){
+  const texto = caja.value.trim();
+  if(!texto || ocupado) return;
+  const clave = localStorage.getItem(K_CLAVE);
+  if(!clave){
+    refrescarEstadoClave();
+    $('veloAjustes').classList.add('abierto');
+    return;
+  }
+  ocupado = true;
+  btnEnviar.disabled = true;
+  caja.value = '';
+  caja.style.height = 'auto';
+
+  if(!chat.length) hilo.innerHTML = '';
+  chat.push({role:'user', content:texto});
+  guardarChat();
+  pintarMensaje('user', texto);
+  const ind = document.createElement('div');
+  ind.className = 'escribiendo';
+  ind.innerHTML = '<span></span><span></span><span></span>';
+  hilo.appendChild(ind);
+  bajar();
+
+  const contexto = construirContexto(texto);
+  const historial = chat.slice(0, -1).slice(-10).map(m => ({role:m.role, content:m.content}));
+  const mensajes = historial.concat([{
+    role:'user',
+    content:'CONTEXTO NORMATIVO (extractos recuperados de la base local; úsalo como fuente principal):\n\n' + contexto + '\n\n---\nCONSULTA DEL USUARIO: ' + texto
+  }]);
+
+  try{
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':clave,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:MODELO,
+        max_tokens:2000,
+        system:SISTEMA,
+        messages:mensajes
+      })
+    });
+    const data = await r.json();
+    ind.remove();
+    if(!r.ok){
+      let msg;
+      if(r.status === 401) msg = 'La clave API no es válida (error 401). Revisa que esté bien copiada en Ajustes ⚙.';
+      else if(r.status === 429) msg = 'Se alcanzó el límite de uso de la API (error 429). Espera unos minutos e inténtalo de nuevo.';
+      else if(r.status === 529 || r.status >= 500) msg = 'El servicio de Anthropic está saturado en este momento. Vuelve a intentarlo en unos minutos.';
+      else msg = 'Ocurrió un error al consultar la API (' + r.status + '): ' + (data && data.error && data.error.message ? data.error.message : 'sin detalle') + '.';
+      pintarMensaje('assistant', msg, true);
+      chat.pop();
+      guardarChat();
+    }else{
+      const respuesta = (data.content || []).map(b => b.type === 'text' ? b.text : '').join('\n').trim();
+      chat.push({role:'assistant', content:respuesta});
+      guardarChat();
+      pintarMensaje('assistant', respuesta);
+    }
+  }catch(err){
+    ind.remove();
+    pintarMensaje('assistant', 'No hay conexión a internet o la solicitud fue bloqueada. El chat requiere conexión; el texto de la Ley y el Reglamento sigue disponible en las citas de mensajes anteriores.', true);
+    chat.pop();
+    guardarChat();
+  }
+  ocupado = false;
+  btnEnviar.disabled = false;
+  bajar();
+}
+
+/* ---------- Service worker ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+
+/* ---------- Inicio ---------- */
+pintarTodo();
+</script>
+</body>
+</html>
